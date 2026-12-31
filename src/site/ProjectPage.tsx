@@ -23,7 +23,7 @@ function H2({children, className}: {children: string; className?: string}) {
 function ProjectHero({project}: {project: Project}) {
   const m = project.metadata;
   const meta = [
-    ['Client', m.client],
+    m.client ? ['Client', m.client] : ['Product', 'Vedvix in-house product'],
     ['Year', m.year],
     ['Services', m.service],
     ...(m.location ? [['Location', m.location]] : []),
@@ -53,7 +53,7 @@ function ProjectHero({project}: {project: Project}) {
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-vx-text-muted sm:text-2xl">{project.tagline}</p>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-vx-border bg-vx-border sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal delay={0.1} className={cn('mt-12 grid gap-px overflow-hidden rounded-3xl border border-vx-border bg-vx-border', meta.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3')}>
           {meta.map(([k, v]) => (
             <div key={k} className="bg-vx-bg p-5">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-vx-text-subtle">{k}</p>

@@ -59,7 +59,8 @@ export type Project = {
   /** Per-project accent used to tint its case-study page. */
   accent: string;
   featured?: boolean;
-  metadata: {client: string; year: string; service: string; location?: string};
+  /** `client` is omitted for Vedvix's own products; the case study then shows "Product" instead of "Client". */
+  metadata: {client?: string; year: string; service: string; location?: string};
   details: {
     challenge: string;
     solution: string;
@@ -826,7 +827,7 @@ export const PROJECTS: Project[] = [
     slug: 'viaflo',
     name: 'Viaflo',
     tagline: 'AI accounts-payable automation: invoices go from the inbox to the ERP without anyone typing them in.',
-    desc: 'Viaflo reads invoices straight from a Microsoft 365 mailbox, extracts every field and line item with GPT-4o, routes them through review and approval, and posts them to Sage Intacct and other ERPs. Vedvix designed and built the whole multi-tenant SaaS, from the AI pipeline to the cloud it runs on.',
+    desc: 'Viaflo reads invoices straight from a Microsoft 365 mailbox, extracts every field and line item with GPT-4o, routes them through review and approval, and posts them to Sage Intacct and other ERPs. It is Vedvix’s own in-house product: we designed and built the whole multi-tenant SaaS, from the AI pipeline to the cloud it runs on.',
     categories: ['AI', 'SaaS', 'Cloud'],
     tags: ['AI Document Processing', 'Multi-Tenant SaaS', 'AP Automation', 'Spring Boot', 'FastAPI'],
     link: 'https://app.viaflo.ai/login',
@@ -834,16 +835,14 @@ export const PROJECTS: Project[] = [
     logo: '/work/viaflo/logo.png',
     accent: '#14B8A6',
     metadata: {
-      client: 'Viaflo',
       year: '2026',
       service: 'Product design · Full-stack engineering · AI integration · Cloud & CI/CD',
-      location: 'USA',
     },
     details: {
       challenge:
-        'Accounts-payable teams still key invoices in by hand: 15 to 30 minutes each, approvals lost in email threads, and errors that turn into duplicate payments. Viaflo set out to automate the whole journey for many client companies at once, which meant strict separation between organisations, an AI pipeline that copes with any vendor’s layout, and a clean hand-off into each client’s ERP.',
+        'Accounts-payable teams still key invoices in by hand: 15 to 30 minutes each, approvals lost in email threads, and errors that turn into duplicate payments. We set out to build a product that automates the whole journey for many companies at once, which meant strict separation between organisations, an AI pipeline that copes with any vendor’s layout, and a clean hand-off into each client’s ERP.',
       solution:
-        'Vedvix designed and built Viaflo end to end. A Spring Boot core handles organisations, users, approvals, vendors, subscriptions and ERP sync, while a FastAPI microservice runs a three-tier extraction pipeline: GPT-4o Vision reads the invoice, GPT-4o Text pulls structured data, and pattern matching cross-checks the result and scores confidence. Invoices arrive by polling a Microsoft 365 mailbox through the Graph API or by drag-and-drop upload. The React portal gives reviewers the PDF and the extracted data side by side, and approved invoices post to the client’s ERP.',
+        'Viaflo is our in-house product, designed and built by Vedvix end to end. A Spring Boot core handles organisations, users, approvals, vendors, subscriptions and ERP sync, while a FastAPI microservice runs a three-tier extraction pipeline: GPT-4o Vision reads the invoice, GPT-4o Text pulls structured data, and pattern matching cross-checks the result and scores confidence. Invoices arrive by polling a Microsoft 365 mailbox through the Graph API or by drag-and-drop upload. The React portal gives reviewers the PDF and the extracted data side by side, and approved invoices post to the client’s ERP.',
       impact:
         'Each client gets its own isolated workspace with its own mailbox, ERP connection, users and approval rules. Reviewers check an invoice against its PDF and approve it in one click; low-confidence fields are flagged for a closer look. Approved invoices sync to Sage Intacct automatically, with retries and a full log, and the same design carries connectors for QuickBooks, NetSuite, Oracle, SAP, Xero, Zoho and custom APIs.',
       techStack: [
@@ -878,11 +877,6 @@ export const PROJECTS: Project[] = [
         {label: 'Roles from platform admin to viewer', value: '4'},
         {label: 'Subscription plans', value: '4'},
       ],
-      testimonial: {
-        text: 'Viaflo combines enterprise-grade workflow reliability with practical AI extraction, making invoice operations faster, cleaner, and easier to scale across organizations.',
-        author: 'Devanshi Shah',
-        role: 'Viaflo',
-      },
     },
     caseStudy: {
       surfacesTitle: 'From inbox to ERP',
